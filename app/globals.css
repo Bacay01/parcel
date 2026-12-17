@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #f05a1a;
+  --color-brand-deep: #e0460c;
+  --color-peach: #fde6d8;
+  --color-navy: #14213d;
+  --color-navy-2: #22386a;
+  --color-sky: #e6edfb;
+  --color-ink: #14213d;
+  --color-muted: #8e8c94;
+  --color-field: #f4f4f6;
+  --color-line: #ececef;
+  --color-rider: #e8334a;
+  --font-sans: var(--font-jakarta);
+}
+
+body {
+  background: #0d0d10;
+  color: var(--color-ink);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* soft edges on the splash map */
+.map-fade {
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
