@@ -88,7 +88,7 @@ export default function Splash({ onDone }) {
       const d = p * (LENGTH - 160) + 40;
       const { x, y } = pointAt(d);
       if (map.current) map.current.setAttribute("transform", `translate(${-x} ${-y})`);
-      if (rider.current) rider.current.style.transform = `translate(-50%, -50%) rotate(${headingAt(d)}deg)`;
+      if (rider.current) rider.current.setAttribute("transform", `rotate(${headingAt(d)})`);
       // lean into the bend: handlebar and arms turn the way the road turns
       const lean = (headingAt(d + 30) - headingAt(d - 30)) / 45;
       if (steer.current) steer.current.style.transform = `rotate(${lean * 11}deg)`;
@@ -105,14 +105,14 @@ export default function Splash({ onDone }) {
 
   return (
     <motion.div
-      className="absolute inset-0 overflow-hidden bg-white"
+      className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-white [container-type:size]"
       initial={{ opacity: 1 }}
       animate={{ opacity: [1, 1, 0] }}
       transition={{ duration: TOTAL, times: [0, 0.9, 1] }}
     >
       {/* the map window: soft at every edge, the rider stays in the middle */}
       <motion.div
-        className="absolute left-1/2 top-[43%] h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2"
+        className="relative size-[min(440px,calc(100cqh-200px),calc(100cqw-30px))] shrink-0"
         style={{
           WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%)",
           WebkitMaskComposite: "source-in",
@@ -131,16 +131,16 @@ export default function Splash({ onDone }) {
             <polyline points={road} fill="none" stroke="#e1e1e5" strokeWidth={ROAD} strokeLinejoin="miter" strokeMiterlimit="4" />
             <polyline points={road} fill="none" stroke="#e8e8eb" strokeWidth={ROAD - 18} strokeLinejoin="miter" strokeMiterlimit="4" />
           </g>
+          {/* the rider sits at the centre of the map and scales with it */}
+          <g ref={rider}>
+            <Rider scale={0.82} steerRef={steer} x={-30 * 0.82} y={-50 * 0.82} />
+          </g>
         </svg>
-
-        <div ref={rider} className="absolute left-1/2 top-1/2" style={{ transform: "translate(-50%, -50%)" }}>
-          <Rider scale={0.82} steerRef={steer} />
-        </div>
       </motion.div>
 
       {/* name + line */}
       <motion.div
-        className="absolute inset-x-0 top-[68%] px-10 text-center"
+        className="mt-[min(46px,4svh)] px-10 text-center"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.6, duration: 0.8, ease }}

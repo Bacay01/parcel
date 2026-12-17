@@ -36,7 +36,7 @@ export default function Home({ name }) {
         {/* soft blue wash behind the top */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px]" style={{ background: "linear-gradient(180deg, #e3ebfa 0%, #f0f4fc 55%, #ffffff 100%)" }} />
 
-        <div className="relative px-5 pb-6 pt-[calc(max(env(safe-area-inset-top),14px)+8px)] md:pt-[58px]">
+        <div className="relative px-[max(1.25rem,calc((100%-36rem)/2))] pb-6 pt-[calc(max(env(safe-area-inset-top),14px)+8px)] lg:pt-[58px]">
           {/* header */}
           <motion.div {...rise(0.05)} className="flex items-center gap-3">
             <span className="grid h-[44px] w-[44px] place-items-center overflow-hidden rounded-full bg-white text-sm font-bold text-navy shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
@@ -152,7 +152,7 @@ export default function Home({ name }) {
       </div>
 
       {/* bottom nav */}
-      <motion.nav {...rise(0.45)} className="grid shrink-0 grid-cols-4 border-t border-line bg-white px-3 pb-[max(env(safe-area-inset-bottom),10px)] pt-2.5">
+      <motion.nav {...rise(0.45)} className="grid shrink-0 grid-cols-4 border-t border-line bg-white px-[max(0.75rem,calc((100%-36rem)/2))] pb-[max(env(safe-area-inset-bottom),10px)] pt-2.5">
         {NAV.map(([label, Icon], k) => (
           <button key={label} type="button" className={`flex flex-col items-center gap-1 text-[10px] font-medium ${k === 0 ? "text-navy" : "text-[#a9a7ae]"}`}>
             <Icon size={19} strokeWidth={k === 0 ? 2.2 : 1.7} className={k === 0 ? "fill-navy/90" : ""} />

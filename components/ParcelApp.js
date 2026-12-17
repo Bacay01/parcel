@@ -19,7 +19,7 @@ function nameFrom(email) {
 // Shown only inside the desktop phone frame (a real phone draws its own)
 function StatusBar() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 hidden h-[50px] items-center justify-between px-8 pt-1 text-[14px] font-semibold md:flex">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 hidden h-[50px] items-center justify-between px-8 pt-1 text-[14px] font-semibold lg:flex">
       <span>9:45</span>
       <span className="absolute left-1/2 top-[11px] h-[30px] w-[112px] -translate-x-1/2 rounded-full bg-black" />
       <span className="flex items-center gap-1.5">
@@ -46,7 +46,7 @@ export default function ParcelApp() {
   }
 
   return (
-    <div className="min-h-svh md:flex md:items-center md:justify-center md:gap-16 md:py-10">
+    <div className="min-h-svh bg-white lg:flex lg:items-center lg:justify-center lg:gap-16 lg:bg-transparent lg:px-10 lg:py-6">
       <aside className="hidden max-w-xs text-white lg:block">
         <p className="text-sm uppercase tracking-[0.35em] text-brand">Parcel</p>
         <h1 className="mt-4 text-5xl font-extrabold leading-[1.02] tracking-tight">Send it. Track it. Done.</h1>
@@ -54,7 +54,7 @@ export default function ParcelApp() {
         <p className="mt-8 text-xs text-white/40">Best on a phone. Reload to watch the intro again.</p>
       </aside>
 
-      <div className="relative mx-auto h-svh w-full overflow-hidden bg-white md:h-[min(860px,calc(100svh-5rem))] md:w-[400px] md:rounded-[52px] md:border-[11px] md:border-black md:shadow-[0_40px_90px_-30px_rgba(34,56,106,0.45)]">
+      <div className="relative h-svh w-full overflow-hidden bg-white lg:h-[min(860px,calc(100svh-3rem))] lg:w-[400px] lg:shrink-0 lg:rounded-[52px] lg:border-[11px] lg:border-black lg:shadow-[0_40px_90px_-30px_rgba(34,56,106,0.45)]">
         <StatusBar />
 
         {(stage === "login" || stage === "loading" || (stage === "home" && !loginGone)) && (

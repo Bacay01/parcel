@@ -56,15 +56,15 @@ export default function Login({ onLogin }) {
   return (
     <motion.div className="absolute inset-0 flex flex-col overflow-y-auto bg-white no-scrollbar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       {/* hero */}
-      <motion.div {...up(0)} className="relative h-[300px] shrink-0 overflow-hidden" style={{ background: "radial-gradient(120% 90% at 8% 0%, #ffffff 0%, rgba(255,255,255,0) 55%), linear-gradient(160deg, #f3f6fd 0%, #e1e9f9 45%, #c7d6f2 100%)" }}>
-        <motion.div {...up(0.15)} className="absolute left-5 top-[calc(max(env(safe-area-inset-top),14px)+10px)] md:top-[62px]">
+      <motion.div {...up(0)} className="relative h-[min(300px,max(210px,40svh))] shrink-0 overflow-hidden" style={{ background: "radial-gradient(120% 90% at 8% 0%, #ffffff 0%, rgba(255,255,255,0) 55%), linear-gradient(160deg, #f3f6fd 0%, #e1e9f9 45%, #c7d6f2 100%)" }}>
+        <motion.div {...up(0.15)} className="absolute left-[max(1.25rem,calc(50%-14rem))] top-[calc(max(env(safe-area-inset-top),14px)+10px)] lg:top-[62px]">
           <Logo />
         </motion.div>
         {/* parcels stacked behind him, softly out of focus like the original */}
-        <motion.div {...up(0.1)} className="absolute -bottom-6 right-[-28px] origin-bottom-right scale-[0.62] opacity-90 blur-[1.5px]">
+        <motion.div {...up(0.1)} className="absolute -bottom-6 right-[max(-28px,calc(50%-245px))] origin-bottom-right scale-[0.62] opacity-90 blur-[1.5px]">
           <BoxStack />
         </motion.div>
-        <motion.div {...up(0.12)} className="absolute bottom-[14px] right-[34px] h-[232px]">
+        <motion.div {...up(0.12)} className="absolute bottom-[14px] right-[max(34px,calc(50%-180px))] h-[min(232px,calc(100%-58px))]">
           <Photo
             src="/photos/courier.png"
             alt="Courier holding a parcel"
@@ -75,7 +75,7 @@ export default function Login({ onLogin }) {
       </motion.div>
 
       {/* form sheet */}
-      <form onSubmit={submit} className="relative -mt-5 flex-1 rounded-t-[22px] bg-white px-5 pb-10 pt-7">
+      <form onSubmit={submit} className="relative -mt-5 flex-1 rounded-t-[22px] bg-white px-[max(1.25rem,calc((100%-28rem)/2))] pb-10 pt-7">
         <motion.h2 {...up(0.25)} className="text-[21px] font-bold tracking-tight">
           Welcome Back
         </motion.h2>

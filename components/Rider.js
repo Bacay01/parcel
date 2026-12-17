@@ -15,9 +15,9 @@ function Arm({ side }) {
   );
 }
 
-export default function Rider({ scale = 1, steerRef }) {
+export default function Rider({ scale = 1, steerRef, x, y }) {
   return (
-    <svg width={60 * scale} height={100 * scale} viewBox="0 0 60 100" style={{ overflow: "visible", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.18))" }} aria-hidden>
+    <svg x={x} y={y} width={60 * scale} height={100 * scale} viewBox="0 0 60 100" style={{ overflow: "visible", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.18))" }} aria-hidden>
       {/* delivery box in its red carrier */}
       <rect x="15.5" y="66" width="29" height="29" rx="6.5" fill={RED} />
       <rect x="16.5" y="68" width="27" height="28" rx="6" fill={SHADE} opacity="0.35" />
